@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fahedox — Profile | 7's</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--brand-red:#ff2b2b;--accent:#ffd166;--dark:#050505;--anim-fast:200ms;--anim-mid:700ms;--anim-slow:3000ms;--hover-ease:cubic-bezier(.16,.8,.25,1)}
+    body{font-family:Inter, sans-serif;background:linear-gradient(180deg,#05060a 0%,#071018 60%);color:#fff;animation:fadeIn var(--anim-slow) ease-in}
+    .nav{position:fixed;left:0;right:0;top:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);}
+    .profile-hero{display:grid;grid-template-columns:1fr;gap:24px}
+    @media(min-width:900px){.profile-hero{grid-template-columns:360px 1fr;align-items:center}}
+
+    /* Page-specific animations */
+    @keyframes slideInLeft { from { opacity:0; transform: translateX(-18px) } to { opacity:1; transform: translateX(0) } }
+    @keyframes floatUp { from { transform: translateY(6px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+    @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:1.25rem;border:1px solid rgba(255,255,255,0.04);box-shadow:0 12px 40px rgba(0,0,0,0.6);transition:transform var(--anim-mid) var(--hover-ease),box-shadow var(--anim-mid) var(--hover-ease);}
+    .pdp{width:100%;height:360px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,0.04);box-shadow:0 12px 30px rgba(0,0,0,0.6);transition:transform var(--anim-mid) var(--hover-ease),box-shadow var(--anim-mid) var(--hover-ease)}
+    .name { font-family: Syncopate, sans-serif; font-weight:700; letter-spacing: -0.02em; font-size:2.25rem; }
+    .chip{background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:.35rem .6rem;border-radius:999px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,0.04)}
+
+    .stat { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1rem; border-radius: 0.6rem; text-align:center; }
+    .stat .num{font-weight:900;color:var(--brand-red);font-size:1.75rem}
+    .stat .lbl{font-size:.75rem;color:#cbd5e1}
+
+    .slide-left{opacity:0;transform:translateX(-18px)}
+    .slide-left.visible{animation:slideInLeft var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards}
+    .float-up{opacity:0;transform:translateY(6px)}
+    .float-up.visible{animation:floatUp calc(var(--anim-mid) * 0.66) cubic-bezier(.2,.9,.2,1) forwards}
+    /* form reveal for profile page */
+    .form-reveal{opacity:0;transform:translateY(12px);will-change:transform,opacity}
+    .form-reveal.visible{animation:fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards}
+
+    .back-link{color:#cbd5e1;text-decoration:underline;display:inline-block;margin-bottom:1rem}
+
+    /* small gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:80px;object-fit:cover;border-radius:6px;transition:transform var(--anim-mid) var(--hover-ease),box-shadow var(--anim-mid) var(--hover-ease)}
+    .hero-card:hover, .pdp:hover, .gallery img:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce){.slide-left.visible,.float-up.visible{animation:none;opacity:1;transform:none}}
+
+    /* animated background overlay for profile */
+    .bg-live { background: linear-gradient(90deg, rgba(0,18,28,0.20), rgba(0,44,60,0.12)); background-size:200% 200%; animation: bgShift 14s linear infinite; mix-blend-mode: screen; pointer-events: none; }
+    @keyframes bgShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+    .bg-canvas { opacity: 0.45; }
+    @media (prefers-reduced-motion: reduce){ .bg-live{ animation:none!important } }
+    /* player contact button pink style */
+    .contact-pink { background: #ff66b2; color: #fff; border: 0; }
+    .contact-pink:hover { background: #ff4aa0; }
+  </style>
+</head>
+<body>
+  <nav class="nav px-6 md:px-12 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-4" aria-label="7's Home">
+        <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340512/iinzdweqrd98kooumqtf.png" alt="Fahedox logo" class="h-9 w-9 rounded-full object-cover logo-pulse reveal" data-delay="30" />
+      </a>
+      <div><a href="../teams.html" class="text-sm text-red-200 font-bold">Back to Roster</a></div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-28 pb-20">
+    <section class="profile-hero relative">
+      <div class="absolute inset-0 bg-live pointer-events-none" aria-hidden="true"></div>
+      <canvas class="bg-canvas absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="hero-card slide-left" id="hero-left">
+        <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340512/iinzdweqrd98kooumqtf.png" alt="Fahedox PDP" class="pdp" />
+        <!-- gallery removed: only PDP displayed -->
+      </div>
+
+      <div class="ml-0 md:ml-8">
+        <a href="../teams.html" class="back-link">← Back to Roster</a>
+        <div class="slide-left" id="hero-right">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="name">Fahedox</div>
+            <div class="chip">Rocket League · GC2</div>
+          </div>
+          <p class="text-gray-300 mb-6">Professional Rocket League player for 7's. Known for aggressive positioning, high-speed rotations, and clutch plays. Seeking competitive scrims & tournaments.</p>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="stat float-up">
+              <div class="num count" data-target="3660">0</div>
+              <div class="lbl">Wins</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num">51.0</div>
+              <div class="lbl">Goal Shot Ratio</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num count" data-target="10312">0</div>
+              <div class="lbl">Goals</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num count" data-target="20237">0</div>
+              <div class="lbl">Shots</div>
+            </div>
+
+            <div class="stat float-up">
+              <div class="num count" data-target="3187">0</div>
+              <div class="lbl">Assists</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num count" data-target="5741">0</div>
+              <div class="lbl">Saves</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num count" data-target="1612">0</div>
+              <div class="lbl">MVPs</div>
+            </div>
+            <div class="stat float-up">
+              <div class="num">1,251,115.6</div>
+              <div class="lbl">TRN Score</div>
+            </div>
+          </div>
+
+          <h3 class="text-xl font-bold mb-3">Career Highlights</h3>
+          <ul class="space-y-2 mb-8 text-gray-300">
+            <li>2025 — Regional finalist, North Africa Rocket League Cup</li>
+            <li>2026 — Joined 7's Esports as head Rocket League roster</li>
+            <li>2026 — Ranked GC2 with consistent top-50 leaderboard appearances</li>
+          </ul>
+
+          <h3 class="text-xl font-bold mb-3">Playstyle & Notes</h3>
+          <p class="text-gray-300 mb-6">Aggressive striker who thrives on fast rotations and aerial pressure. Strong communication and adaptability to different team compositions.</p>
+
+          <div class="flex gap-4">
+            <a class="contact-pink px-6 py-3 rounded-full font-black uppercase tracking-widest text-white inline-block" href="https://www.instagram.com/ishowfahed/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="margin-right:.6rem"></i>Contact</a>
+            <a class="border border-red-600 px-6 py-3 rounded-full font-bold text-red-400" href="#stats">Full Stats</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="mt-12">
+      <h2 class="font-brand text-3xl font-black italic mb-4 slide-left">Detailed Statistics</h2>
+      <div class="underline mb-6" style="width:120px;height:6px;background:var(--brand-blue);border-radius:8px"></div>
+      <div class="mb-6 text-gray-300">Detailed breakdown and analysis coming soon.</div>
+
+      <div class="hero-card slide-left p-6 mt-6">
+        <h4 class="font-bold mb-3">Rocket League Tracker</h4>
+        <p class="text-gray-300 mb-4">Snapshots from the tracker. Click to open the full image in a new tab.</p>
+        <div id="tracker-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340043/xlzhzs7lp0lxl1gffzp6.png" target="_blank" rel="noopener noreferrer" class="block rounded overflow-hidden">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340043/xlzhzs7lp0lxl1gffzp6.png" alt="tracker snapshot" class="w-full h-40 object-cover rounded" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="mt-12">
+      <h2 class="font-brand text-2xl font-bold mb-4 slide-left">Contact & Social</h2>
+      <p class="text-gray-300">For coaching, scrims, or sponsorship inquiries:
+        <a href="https://www.instagram.com/ishowfahed/" class="text-cyan-300" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="margin-right:.4rem"></i>@ishowfahed</a>
+        <span class="mx-2 text-gray-500">·</span>
+        <a href="https://x.com/fahedoxx" class="text-cyan-300" target="_blank" rel="noopener noreferrer"><i class="fab fa-x" style="margin-right:.35rem"></i>@fahedoxx</a>
+        <span class="mx-2 text-gray-500">·</span>
+        <a href="https://www.linkedin.com/in/fahed-nemri-34a9293a5/" class="text-cyan-300" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" style="margin-right:.35rem"></i>LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+    <script>
+        // Scroll-reveal: toggles .visible on elements with .reveal and .form-reveal (forms)
+        (function(){
+            // prepare forms
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+            const reveals = document.querySelectorAll('.reveal, .form-reveal, .slide-left, .float-up');
+            if (!('IntersectionObserver' in window)) {
+                // fallback: reveal all with small stagger
+                reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 80));
+                return;
+            }
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                        setTimeout(() => el.classList.add('visible'), delay);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(el => obs.observe(el));
+
+            // counters (reuse same approach)
+            const counters = document.querySelectorAll('.count');
+            function runCount(el){ if(el.dataset._counted) return; const target = parseInt(el.getAttribute('data-target')||0,10); const duration = 1200; let start = null; const step = (ts)=>{ if(!start) start = ts; const progress = Math.min((ts-start)/duration,1); const value = Math.floor(progress*target); el.textContent = value; if(progress<1) requestAnimationFrame(step); else { el.textContent = target; el.dataset._counted = '1'; } }; requestAnimationFrame(step); }
+            if('IntersectionObserver' in window){ const cObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ runCount(entry.target); o.unobserve(entry.target); } }); }, {threshold:0.2}); counters.forEach(c=> cObs.observe(c)); } else { counters.forEach(c=> runCount(c)); }
+        })();
+    </script>
+
+  <script>
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvases = document.querySelectorAll('.bg-canvas');
+    canvases.forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [], max;
+      function resize(){ canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; w=canvas.width; h=canvas.height; max = Math.max(8, Math.floor(w*h/80000)); particles=[]; for(let i=0;i<max;i++){ particles.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.4 + 0.6, vx: (Math.random()-0.5)*0.12, vy: (Math.random()-0.5)*0.12 }); } }
+      let raf; function draw(){ ctx.clearRect(0,0,w,h); particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x < -60) p.x = w + 60; if(p.x > w + 60) p.x = -60; if(p.y < -60) p.y = h + 60; if(p.y > h + 60) p.y = -60; const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*12); g.addColorStop(0, 'rgba(0,230,255,0.14)'); g.addColorStop(0.6, 'rgba(0,230,255,0.04)'); g.addColorStop(1, 'rgba(0,230,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*6,0,Math.PI*2); ctx.fill(); }); raf = requestAnimationFrame(draw); }
+      function start(){ if(!raf) draw(); } function stop(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+      window.addEventListener('resize', resize); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stop(); else start(); }); resize(); start();
+    });
+  })();
+  </script>
+
+  <script>
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Parallax handler for elements with data-parallax
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    if(parallaxEls.length){
+      let ticking=false;
+      function update(){ parallaxEls.forEach(el => { const f = parseFloat(el.dataset.parallax)||0.12; const y = Math.round(window.pageYOffset * f); el.style.transform = `translateY(${y}px)`; }); ticking=false; }
+      window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(update); ticking=true; } }, {passive:true}); update();
+    }
+
+    // Smooth in-page anchor scrolling
+    function easeInOutCubic(t){ return t<0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+    function smoothScrollTo(y, duration=650){ const startY = window.pageYOffset; const diff = y - startY; let start=null; function step(ts){ if(!start) start=ts; const elapsed = ts-start; const p = Math.min(elapsed/duration,1); window.scrollTo(0, Math.round(startY + diff * easeInOutCubic(p))); if(elapsed < duration) requestAnimationFrame(step); } requestAnimationFrame(step); }
+    document.addEventListener('click', (ev)=>{ const a = ev.target.closest && ev.target.closest('a'); if(!a) return; const href = a.getAttribute('href'); if(!href) return; if(href.startsWith('#')){ ev.preventDefault(); const id = href.slice(1); const el = document.getElementById(id); if(el){ const offset = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - 80); smoothScrollTo(offset); history.replaceState && history.replaceState(null, '', href); } } });
+
+    // Populate tracker gallery if images are provided via `window.trackerImages`
+    function renderTrackerGallery(){ const gallery = document.getElementById('tracker-gallery'); if(!gallery) return; const imgs = Array.isArray(window.trackerImages) ? window.trackerImages : [];
+      if(imgs.length === 0){ gallery.innerHTML = '<div class="text-gray-400">No tracker images yet. Reply with the image URLs or upload them and I can add them for you.</div>'; return; }
+      gallery.innerHTML = ''; imgs.forEach((src)=>{ const a = document.createElement('a'); a.href = src; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'block rounded overflow-hidden'; const img = document.createElement('img'); img.src = src; img.alt = 'tracker snapshot'; img.className = 'w-full h-40 object-cover rounded'; a.appendChild(img); gallery.appendChild(a); }); }
+
+    // initial render
+    window.trackerImages = Array.isArray(window.trackerImages) ? window.trackerImages : [];
+    // add provided tracker snapshot so it's visible on first load
+    if (!window.trackerImages.includes('https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340043/xlzhzs7lp0lxl1gffzp6.png')) {
+      window.trackerImages.push('https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340043/xlzhzs7lp0lxl1gffzp6.png');
+    }
+    renderTrackerGallery();
+    // allow dynamic updates
+    window.renderTrackerGallery = renderTrackerGallery;
+  })();
+  </script>
+    <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+              <span class="font-brand text-2xl font-bold italic">7's</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+            <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="../index.html" class="hover:text-white">Home</a></li><li><a href="../teams.html" class="hover:text-white">Roster</a></li><li><a href="../join.html" class="hover:text-white">Join</a></li></ul>
+          </div>
+          <div>
+            <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+            <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+              <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+              <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+              <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+                <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-cyan-400 font-black">→</button></form>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+      <div class="flex items-center justify-center gap-8 mt-4">
+        <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+        <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+      </div>
+      <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 7's Esports</div>
+    </footer>
+
+  </body>
+  </html>
