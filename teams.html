@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7's | Roster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { --brand-red: #ff2b2b; --brand-dark: #050505; --brand-gray: #0f0d0d; --anim-fast: 200ms; --anim-mid: 700ms; --anim-slow: 3000ms; --hover-ease: cubic-bezier(.16,.8,.25,1); }
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(ellipse at center, rgba(0,15,30,0.6), var(--brand-dark) 60%); color: #ffffff; animation: fadeIn var(--anim-slow) ease-in; }
+        .font-brand { font-family: 'Syncopate', sans-serif; }
+        .player-card-7s { background: linear-gradient(145deg, #161618, #0b0b0b); border-bottom: 3px solid transparent; transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease), border-color var(--anim-fast); }
+        .player-card-7s:hover { border-bottom: 3px solid var(--brand-red); transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+        .nav-link { position: relative; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background-color: var(--brand-red); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        /* --- Animation & Elegant Theme Enhancements (shared) --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .reveal { opacity: 0; transform: translateY(8px) scale(0.995); will-change: transform, opacity; }
+        .reveal.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+        /* form reveal (fade in / subtle lift for forms) */
+        .form-reveal { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+        .form-reveal.visible { animation: fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards; }
+        .form-reveal * { transition: opacity 260ms ease, transform 260ms ease; }
+        .heading-shimmer { color: transparent; background-image: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,43,43,0.9), rgba(255,255,255,0.9)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; animation: shimmer var(--anim-slow) linear infinite; }
+        .logo-pulse { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease); box-shadow: 0 6px 20px rgba(255,43,43,0.06); }
+        .logo-pulse:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(255,43,43,0.12); }
+        .btn-red { transition: transform var(--anim-fast) var(--hover-ease), box-shadow var(--anim-fast) var(--hover-ease); }
+        .btn-red:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,43,43,0.12); }
+        @media (prefers-reduced-motion: reduce) { .reveal.visible, .heading-shimmer, .form-reveal.visible { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; } }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 bg-black/95 border-b border-white/5 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="flex items-center space-x-4" aria-label="7's Home">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-10 w-10 rounded-full object-cover logo-pulse reveal" data-delay="30" />
+        </a>
+        <div class="hidden lg:flex space-x-10 font-bold uppercase text-[10px] tracking-[0.25em]"><a href="index.html" class="nav-link hover:text-red-400 transition">Home</a><a href="teams.html" class="nav-link hover:text-red-400 transition">Roster</a><a href="join.html" class="nav-link hover:text-red-400 transition">Join</a><a href="shop.html" class="nav-link hover:text-red-400 transition">Shop</a><a href="about.html" class="nav-link hover:text-red-400 transition">About</a></div>
+        <div class="flex items-center space-x-6"><div class="hidden sm:flex space-x-4 text-gray-400"><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-discord"></i></a><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-instagram"></i></a></div><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="btn-red px-6 py-2 text-[10px] font-black uppercase tracking-widest text-white inline-block">Join 7's</a></div>
+    </nav>
+
+    <section id="teams" class="pt-28 pb-20 bg-brand-gray min-h-screen">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-12">
+                <h2 class="font-brand text-5xl font-black italic mb-4 md:mb-0">THE <span class="text-red-400">ROSTER</span></h2>
+                <div class="h-[1px] flex-grow mx-10 bg-white/10 hidden md:block"></div>
+                <p class="text-gray-500 font-bold uppercase tracking-widest text-xs">Division I Operations</p>
+            </div>
+
+            <!-- game filters -->
+            <div id="game-filters" class="flex gap-3 flex-wrap justify-center mb-6"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="roster-grid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div>
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+                        <span class="font-brand text-2xl font-bold italic">7's</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="teams.html" class="hover:text-white">Roster</a></li><li><a href="join.html" class="hover:text-white">Join</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+                        <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+                        <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+                        <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-cyan-400 font-black">→</button></form>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+        <div class="flex items-center justify-center gap-8 mt-4">
+            <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+            <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 7's Esports</div>
+    </footer>
+
+    <script>
+        // Scroll-reveal: toggles .visible on elements with .reveal and .form-reveal (forms)
+        (function(){
+            // prepare forms
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+            const reveals = document.querySelectorAll('.reveal, .form-reveal');
+            if (!('IntersectionObserver' in window)) {
+                // fallback: reveal all with small stagger
+                reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 80));
+                return;
+            }
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                        setTimeout(() => el.classList.add('visible'), delay);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(el => obs.observe(el));
+        })();
+
+        const players = [
+            { name: 'Fahedox', slug: 'fahedox', game: 'Rocket League', role: 'Rocket League · GC2', img: 'https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340512/iinzdweqrd98kooumqtf.png' },
+            { name: 'Fahedox', slug: 'fahedox', game: 'Valorant', role: 'Former Radiant (quit) · Veteran tournament player', img: 'https://res.cloudinary.com/dcsqyanvv/image/upload/v1768340512/iinzdweqrd98kooumqtf.png' }
+        ];
+
+        const rosterGrid = document.getElementById('roster-grid');
+        const filtersContainer = document.getElementById('game-filters');
+
+        function getGames(){
+            const s = new Set(players.map(p => p.game));
+            // Always include these core titles in filters even if there are no players yet
+            const additional = ['Fortnite','CS:GO','Overwatch','League of Legends','E-Football'];
+            additional.forEach(g => s.add(g));
+            return ['All', ...Array.from(s)];
+        }
+
+        function setupFilters(){
+            filtersContainer.innerHTML = '';
+            getGames().forEach((g, i) =>{
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-btn text-xs md:text-sm font-bold uppercase px-4 py-2 rounded-full border border-white/6 text-gray-300';
+                if(g === 'All') btn.classList.add('bg-red-600','text-black');
+                btn.textContent = g;
+                btn.dataset.game = g;
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#game-filters button').forEach(b => b.classList.remove('bg-red-600','text-black'));
+                    btn.classList.add('bg-red-600','text-black');
+                    renderRoster(g);
+                });
+                filtersContainer.appendChild(btn);
+            });
+        }
+
+        function renderRoster(filterGame = 'All'){
+            rosterGrid.innerHTML = '';
+            if(filterGame === 'All'){
+                const games = getGames().filter(g => g !== 'All');
+                let overallIdx = 0;
+                games.forEach((g) =>{
+                    const title = document.createElement('div');
+                    title.className = 'col-span-full text-center text-gray-300 font-bold mb-3';
+                    title.innerHTML = `<div class="text-xs uppercase tracking-widest text-red-400 font-black">${g}</div>`;
+                    rosterGrid.appendChild(title);
+
+                    const playersForGame = players.filter(p=>p.game===g);
+                    if(playersForGame.length === 0){
+                        const emptyNotice = document.createElement('div');
+                        emptyNotice.className = 'col-span-full text-center text-gray-500 text-sm mb-6';
+                        emptyNotice.textContent = 'No players listed for this title yet.';
+                        rosterGrid.appendChild(emptyNotice);
+                    }
+
+                    playersForGame.forEach((p, idx) =>{
+                        const slug = p.slug || p.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                        const delay = 200 + overallIdx * 80;
+                        const item = document.createElement('a');
+                        item.href = `profiles/${slug}.html`;
+                        item.className = 'block no-underline text-inherit';
+                        item.innerHTML = `
+                            <div class="player-card-7s p-6 reveal group" data-delay="${delay}">
+                                <div class="relative mb-6 overflow-hidden">
+                                    <img src="${p.img}" class="w-full transition duration-500 group-hover:scale-105 object-cover">
+                                    <div class="absolute bottom-0 left-0 bg-red-600 text-black font-black text-[9px] px-3 py-1">${p.role.split(' · ')[0]}</div>
+                                </div>
+                                <h4 class="font-brand text-xl font-bold italic mb-1">${p.name}</h4>
+                                <p class="text-red-400 text-[10px] font-black uppercase tracking-widest">${p.role}</p>
+                            </div>
+                        `;
+                        rosterGrid.appendChild(item);
+                        overallIdx++;
+                    });
+                });
+            } else {
+                const playersToShow = players.filter(p => p.game === filterGame);
+                playersToShow.forEach((p, idx) =>{
+                    const slug = p.slug || p.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                    const delay = 200 + idx * 80;
+                    const item = document.createElement('a');
+                    item.href = `profiles/${slug}.html`;
+                    item.className = 'block no-underline text-inherit';
+                    item.innerHTML = `
+                        <div class="player-card-7s p-6 reveal group" data-delay="${delay}">
+                            <div class="relative mb-6 overflow-hidden">
+                                <img src="${p.img}" class="w-full transition duration-500 group-hover:scale-105 object-cover">
+                                <div class="absolute bottom-0 left-0 bg-red-600 text-black font-black text-[9px] px-3 py-1">${p.role.split(' · ')[0]}</div>
+                            </div>
+                            <h4 class="font-brand text-xl font-bold italic mb-1">${p.name}</h4>
+                            <p class="text-red-400 text-[10px] font-black uppercase tracking-widest">${p.role}</p>
+                        </div>
+                    `;
+                    rosterGrid.appendChild(item);
+                });
+            }
+
+            // reveal newly added items
+            const newReveals = rosterGrid.querySelectorAll('.reveal');
+            newReveals.forEach((el, i) => {
+                const delay = parseInt(el.getAttribute('data-delay') || '200', 10) + i * 40;
+                setTimeout(() => el.classList.add('visible'), delay);
+            });
+        }
+
+        setupFilters();
+        renderRoster('All');
+    </script>
+</body>
+</html>

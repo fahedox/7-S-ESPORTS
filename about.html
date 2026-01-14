@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7's | About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { --brand-red: #ff2b2b; --brand-dark: #050505; --brand-gray: #0f0d0d; --anim-fast: 200ms; --anim-mid: 700ms; --anim-slow: 3000ms; --hover-ease: cubic-bezier(.16,.8,.25,1); }
+        body { color: #cbd5e1; background-color: var(--brand-dark); }
+        .font-brand { font-family: 'Syncopate', sans-serif; }
+        .nav-link { position: relative; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background-color: var(--brand-red); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        /* Cards & Sections */
+        .section-card { background: linear-gradient(180deg, #1f1f1f, #171717); border-radius: 0.75rem; padding: 1.5rem; border: 1px solid rgba(255,43,43,0.06); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+        .mission-grid .card { background: #161616; border-radius: 0.6rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.03); }
+        .mission-icon { width: 56px; height: 56px; background: rgba(255,43,43,0.12); color: var(--brand-red); border-radius: 12px; display: flex; align-items:center; justify-content:center; margin: 0 auto 0.75rem; font-size: 20px; }
+        .lead-card-top { background: linear-gradient(90deg, rgba(255,43,43,0.95), rgba(180,60,60,0.95)); padding: 2.25rem; display:flex; align-items:center; justify-content:center; }
+        .lead-card { background:#171717; padding: 1.75rem; border-radius: 0 0 12px 12px; border: 1px solid rgba(255,43,43,0.06); }
+        .underline { width: 64px; height: 6px; background: var(--brand-red); margin: .75rem auto 1.25rem; border-radius: 6px; }
+        .btn-red { background: var(--brand-red); color: #000000; padding: .5rem 1rem; border-radius: 0.5rem; display:inline-block; transition: all .2s ease; }
+        .btn-red:hover { background: #ffffff; color: #000000; transform: translateY(-2px); }
+
+        /* --- Animation & Elegant Theme Enhancements --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes floatUp { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .slide-left{opacity:0;transform:translateX(-18px)}
+        .slide-left.visible{animation:slideInLeft var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards}
+        .float-up{opacity:0;transform:translateY(6px)}
+        .float-up.visible{animation:floatUp calc(var(--anim-mid) * 0.66) cubic-bezier(.2,.9,.2,1) forwards}
+
+        /* glow & slow white motion at start */
+        .logo-glow { filter: drop-shadow(0 0 12px rgba(255,43,43,0.7)); }
+        .bg-live { background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); background-size:200% 200%; animation: bgShift 14s linear infinite; mix-blend-mode: screen; pointer-events: none; }
+        @keyframes bgShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+        .bg-canvas { opacity: 0.35; }
+        .start-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,255,255,0.12), rgba(255,255,255,0.02)); filter: blur(16px); opacity: 0.9; animation: startFade calc(var(--anim-slow) * 0.9) ease-out forwards; pointer-events: none; }
+        @keyframes startFade { 0% { opacity: 0.9; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1); } }
+
+        .reveal { opacity: 0; transform: translateY(8px) scale(0.995); will-change: transform, opacity; }
+        .reveal.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+        .form-reveal { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+        .form-reveal.visible { animation: fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards; }
+
+        .heading-shimmer { color: transparent; background-image: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,43,43,0.9), rgba(255,255,255,0.9)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; animation: shimmer var(--anim-slow) linear infinite; }
+
+        .logo-pulse { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease); box-shadow: 0 6px 20px rgba(255,43,43,0.06); }
+        .logo-pulse:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(255,43,43,0.12); }
+
+        /* Footer newsletter input override */
+        footer input[type="email"], footer input { color: #ffffff !important; }
+        footer input::placeholder { color: rgba(255,255,255,0.65) !important; }
+
+        .btn-red { transition: transform var(--anim-fast) var(--hover-ease), box-shadow var(--anim-fast) var(--hover-ease); }
+        .btn-red:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,43,43,0.12); }
+
+        /* subtle stagger using data-delay attribute (applied by JS) */
+        .reveal[data-delay] { transition-delay: 0ms; }
+
+        /* Hover transitions for cards */
+        .section-card, .mission-grid .card, .card { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease), opacity var(--anim-mid) var(--hover-ease); }
+        .section-card:hover, .mission-grid .card:hover, .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+
+        /* Interactive hover animation for most block elements */
+        .interactive-block, .section-card, .mission-grid .card, .card, .rounded-lg, .hero-card, .bg-gray-900, .player-card-7s {
+            transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease), filter var(--anim-mid) var(--hover-ease);
+            will-change: transform, box-shadow, filter;
+        }
+        .interactive-block:hover, .section-card:hover, .mission-grid .card:hover, .card:hover, .rounded-lg:hover, .hero-card:hover, .bg-gray-900:hover, .player-card-7s:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+            filter: saturate(1.06) brightness(1.02);
+        }
+        /* Small accent for icons inside cards when hovered */
+        .section-card:hover .mission-icon, .card:hover .mission-icon { transform: translateY(-6px) scale(1.06); box-shadow: 0 14px 30px rgba(255,43,43,0.06); }
+        /* Keyboard accessible focus state */
+        .interactive-block:focus-visible, .section-card:focus-visible, .card:focus-visible, .rounded-lg:focus-visible { outline: none; transform: translateY(-8px) scale(1.015); box-shadow: 0 26px 70px rgba(0,0,0,0.6); }
+
+        /* accessibility: prefer-reduced-motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal.visible, .heading-shimmer, .form-reveal.visible { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 bg-black/95 border-b border-white/5 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="flex items-center space-x-4" aria-label="7's Home">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-10 w-10 rounded-full object-cover logo-pulse logo-glow reveal" data-delay="30" />
+        </a>
+        <div class="hidden lg:flex space-x-10 font-bold uppercase text-[10px] tracking-[0.25em]"><a href="index.html" class="nav-link hover:text-red-400 transition">Home</a><a href="teams.html" class="nav-link hover:text-red-400 transition">Roster</a><a href="join.html" class="nav-link hover:text-red-400 transition">Join</a><a href="shop.html" class="nav-link hover:text-red-400 transition">Shop</a><a href="about.html" class="nav-link hover:text-red-400 transition">About</a></div>
+        <div class="flex items-center space-x-6"><div class="hidden sm:flex space-x-4 text-gray-400"><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-discord"></i></a><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-instagram"></i></a></div><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="btn-red px-6 py-2 text-[10px] font-black uppercase tracking-widest text-white inline-block">Join 7's</a></div>
+    </nav>
+
+    <div class="start-glow" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-live pointer-events-none" aria-hidden="true"></div>
+    <canvas class="bg-canvas absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+    <!-- ABOUT (Fahedox template) -->
+    <section id="about" class="pt-24 pb-16 bg-black">
+        <div class="max-w-7xl mx-auto px-8 text-center py-20">
+            <h1 class="font-brand text-6xl md:text-7xl font-black italic mb-4 reveal heading-shimmer" data-delay="120">ABOUT <span class="text-red-400">7's</span></h1>
+            <p class="text-gray-400 max-w-2xl mx-auto reveal" data-delay="180">The next generation of competitive gaming excellence since 2026.</p>
+            <div class="mt-4 text-xs text-gray-500 interactive-block reveal" tabindex="0" data-delay="220">Template &amp; content by <span class="font-bold">Fahedox</span></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+            <div>
+                    <h2 class="font-brand text-3xl font-black italic mb-6 reveal interactive-block" data-delay="240" tabindex="0">Our Story</h2>
+                <div class="space-y-6">
+                    <div class="section-card flex items-start gap-6 reveal interactive-block" data-delay="300" tabindex="0">
+                        <div class="flex-shrink-0">
+                            <div class="w-14 h-14 bg-red-600 text-black font-bold rounded-full flex items-center justify-center text-sm">2025</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-red-400 mb-2">Foundation</h3>
+                            <p class="text-gray-400">7's was founded by Fahed Nemri &amp; a group of passionate gamers with a vision to revolutionize competitive gaming — starting as a local tournament team in Tunisia.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-card flex items-start gap-6 reveal interactive-block" data-delay="360" tabindex="0">
+                        <div class="flex-shrink-0">
+                            <div class="w-14 h-14 bg-red-600 text-black font-bold rounded-full flex items-center justify-center text-sm">2026</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-red-400 mb-2">Growth</h3>
+                            <p class="text-gray-400">Rapid expansion into online competition, infrastructure investment, and building a world-class training program designed for peak performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-brand text-3xl font-black italic mb-6 reveal interactive-block" data-delay="240" tabindex="0">Milestones</h2>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="section-card reveal interactive-block" data-delay="300" tabindex="0">
+                        <h4 class="font-bold text-xl mb-2">Elite Roster</h4>
+                        <p class="text-gray-400">Assembling top-tier talent across multiple titles and establishing our academy pipeline.</p>
+                    </div>
+                    <div class="section-card reveal interactive-block" data-delay="360" tabindex="0">
+                        <h4 class="font-bold text-xl mb-2">Global Presence</h4>
+                        <p class="text-gray-400">Regional partnerships and international competitive appearances, pushing our brand onto the global stage.</p>
+                    </div>
+                    <div class="section-card reveal interactive-block" data-delay="420" tabindex="0">
+                        <h4 class="font-bold text-xl mb-2">Competitive Platforms</h4>
+                        <p class="text-gray-400">Hosted tournaments and scrims to identify and grow talent through structured competition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 mb-20">
+            <h2 class="font-brand text-4xl font-black italic mb-6 reveal" data-delay="120">Our Mission &amp; <span class="text-red-400">Values</span></h2>
+            <div class="underline"></div>
+            <p class="text-gray-400 text-center mb-10 max-w-2xl mx-auto">We believe in excellence, innovation, integrity, and community — the pillars that guide our competitive and cultural vision.</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mission-grid mb-12">
+                <div class="card text-center reveal" data-delay="180">
+                    <div class="mission-icon"><i class="fas fa-trophy"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Excellence</h3>
+                    <p class="text-gray-400 text-sm">Pursuing peak performance, consistent improvement, and professional standards.</p>
+                </div>
+                <div class="card text-center reveal" data-delay="240">
+                    <div class="mission-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Innovation</h3>
+                    <p class="text-gray-400 text-sm">Challenging norms with new strategies, analytics, and player development.</p>
+                </div>
+                <div class="card text-center reveal" data-delay="300">
+                    <div class="mission-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Integrity</h3>
+                    <p class="text-gray-400 text-sm">Respectful competition, transparency, and accountability at every level.</p>
+                </div>
+                <div class="card text-center reveal" data-delay="360">
+                    <div class="mission-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Community</h3>
+                    <p class="text-gray-400 text-sm">Growing and supporting gamers through events, content, and mentorship.</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 mb-20">
+            <h2 class="font-brand text-4xl font-black italic text-center mb-8 reveal" data-delay="120">Leadership <span class="text-red-400">Team</span></h2>
+            <p class="text-gray-500 text-center mb-12 reveal" data-delay="180">The visionaries behind 7's success.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="rounded-lg overflow-hidden shadow-lg reveal" data-delay="240"><div class="bg-red-600 p-12 flex items-center justify-center"><i class="fas fa-user-tie text-6xl text-white"></i></div><div class="bg-gray-900 p-8"><h3 class="font-bold text-2xl">Fahedox</h3><div class="text-red-400 uppercase text-xs font-black mb-4">Founders</div><p class="text-gray-400">He founded 7's Esports in 2026 with a clear vision: to build a competitive and innovative organization focused on talent development and high-level performance.</p><div class="mt-6 flex items-center space-x-4 text-gray-400"><a href="https://x.com/fahedoxx" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x"></i></a><a href="https://www.linkedin.com/in/fahed-nemri-34a9293a5/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-linkedin"></i></a></div></div></div>
+                <div class="rounded-lg overflow-hidden shadow-lg reveal" data-delay="300"><div class="bg-red-600 p-12 flex items-center justify-center"><i class="fas fa-chess-king text-6xl text-white"></i></div><div class="bg-gray-900 p-8"><h3 class="font-bold text-2xl">Fahedox</h3><div class="text-red-400 uppercase text-xs font-black mb-4">CEO</div><p class="text-gray-400">He leads 7's with strong leadership and determination, overseeing the strategic vision, team management, and long-term growth of the organization.</p><div class="mt-6 flex items-center space-x-4 text-gray-400"><a href="https://x.com/fahedoxx" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x"></i></a><a href="https://www.linkedin.com/in/fahed-nemri-34a9293a5/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-linkedin"></i></a></div></div></div>
+                <div class="rounded-lg overflow-hidden shadow-lg reveal" data-delay="360"><div class="bg-red-600 p-12 flex items-center justify-center"><i class="fas fa-wrench text-6xl text-white"></i></div><div class="bg-gray-900 p-8"><h3 class="font-bold text-2xl">Fahedox</h3><div class="text-red-400 uppercase text-xs font-black mb-4">Developer</div><p class="text-gray-400">Responsible for technical development, platform infrastructure, and performance optimizations that keep 7's competitive.</p><div class="mt-6 flex items-center space-x-4 text-gray-400"><a href="https://x.com/fahedoxx" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x"></i></a><a href="https://www.linkedin.com/in/fahed-nemri-34a9293a5/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-linkedin"></i></a></div></div></div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 mb-20">
+            <section id="sponsors" class="bg-gray-900 p-8 rounded-xl border border-white/5 mb-8">
+                <h3 class="text-2xl font-bold text-center mb-4">Our Sponsors</h3>
+                <p class="text-gray-400 text-center mb-6">Proudly supported by our partners.</p>
+                <div class="flex items-center justify-center gap-10">
+                    <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3">
+                        <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:40px;" />
+                        <span class="text-gray-200 font-bold">Ooredoo</span>
+                    </a>
+                    <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3">
+                        <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:40px;" />
+                        <span class="sr-only">TESF — Tunisian Esports Federation</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-8 mb-20">
+            <div class="bg-gradient-to-b from-gray-800 to-gray-900 p-12 rounded-xl border border-red-600/20">
+                <h3 class="text-3xl font-bold text-center mb-4">Get in Touch</h3>
+                <p class="text-gray-400 text-center mb-8">Interested in partnership, sponsorship, or media inquiries? Contact our team.</p>
+                <div class="flex justify-center gap-6">
+                    <a href="mailto:fahednemri28@gmail.com" class="bg-red-600 text-black font-bold px-6 py-3 rounded-full inline-block">Email Us</a>
+                    <a href="#sponsors" class="border border-red-600 text-red-400 font-bold px-6 py-3 rounded-full inline-block">Sponsorship Deck</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function(){
+            // reveals
+            const reveals = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) { reveals.forEach((el,i)=>setTimeout(()=>el.classList.add('visible'), i*80)); }
+            else {
+                const obs = new IntersectionObserver((entries,observer)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ const el=entry.target; const delay=parseInt(el.getAttribute('data-delay')||'0',10); setTimeout(()=>el.classList.add('visible'), delay); observer.unobserve(el); } }); }, { threshold: 0.12 });
+                reveals.forEach(el=>obs.observe(el));
+            }
+
+            // split chars and animate on view
+            function splitChars(el){
+                const text = el.textContent.trim(); el.textContent = '';
+                text.split('').forEach((ch,i)=>{
+                    const span = document.createElement('span'); span.className = 'char'; span.textContent = ch; span.style.transitionDelay = (i*40)+'ms'; el.appendChild(span);
+                });
+            }
+            document.querySelectorAll('.stagger-chars').forEach(el=> splitChars(el));
+            if('IntersectionObserver' in window){
+                const charObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.querySelectorAll('.char').forEach((c,i)=> setTimeout(()=>c.classList.add('visible'), i*35)); o.unobserve(entry.target); } }); }, {threshold: 0.1});
+                document.querySelectorAll('.stagger-chars').forEach(el=> charObs.observe(el));
+            } else { document.querySelectorAll('.stagger-chars .char').forEach((c,i)=> setTimeout(()=>c.classList.add('visible'), i*35)); }
+
+            // counters
+            const counters = document.querySelectorAll('.count');
+            function runCount(el){ if(el.dataset._counted) return; const target = parseInt(el.getAttribute('data-target')||0,10); const duration = 1200; let start = null; const step = (ts)=>{ if(!start) start = ts; const progress = Math.min((ts-start)/duration,1); const value = Math.floor(progress*target); el.textContent = value; if(progress<1) requestAnimationFrame(step); else { el.textContent = target; el.dataset._counted = '1'; } }; requestAnimationFrame(step); }
+            if('IntersectionObserver' in window){ const cObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ runCount(entry.target); o.unobserve(entry.target); } }); }, {threshold:0.2}); counters.forEach(c=> cObs.observe(c)); } else { counters.forEach(c=> runCount(c)); }
+
+            // mark forms for reveal on this page
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+        })();
+    </script>
+
+    <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div>
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+                        <span class="font-brand text-2xl font-bold italic">7's</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="teams.html" class="hover:text-white">Roster</a></li><li><a href="join.html" class="hover:text-white">Join</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+                        <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+                        <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+                        <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-white font-black">→</button></form>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+            <div class="flex items-center justify-center gap-8 mt-4">
+            <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+            <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">© 2026 7'S Esports and Fahedox. All rights reserved.</div>
+    </footer>
+</body>
+</html>

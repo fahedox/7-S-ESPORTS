@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7's | Join</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { --brand-red: #ff2b2b; --brand-dark: #050505; --brand-gray: #0f0d0d; --anim-fast:200ms; --anim-mid:700ms; --anim-slow:3000ms; --hover-ease:cubic-bezier(.16,.8,.25,1); }
+        body { font-family: 'Inter', sans-serif; background-color: var(--brand-dark); color: #fff; overflow-x: hidden; animation: fadeIn var(--anim-slow) ease-in; }
+        .font-brand { font-family: 'Syncopate', sans-serif; }
+        .btn-red { background: var(--brand-red); transition: all 0.3s ease; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+        .btn-red:hover { background: #fff; color: #000; transform: scale(1.03); }
+        .nav-link{ position: relative; padding-bottom: 2px; }
+        .nav-link::after{ content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background-color: var(--brand-red); transition: width 0.3s ease; }
+        .nav-link:hover::after{ width: 100%; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .reveal { opacity: 0; transform: translateY(8px) scale(0.995); will-change: transform, opacity; }
+        .reveal.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+        .form-reveal { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+        .form-reveal.visible { animation: fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards; }
+        .heading-shimmer { color: transparent; background-image: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,43,43,0.9), rgba(255,255,255,0.9)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; animation: shimmer var(--anim-slow) linear infinite; }
+        .logo-pulse { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease); box-shadow: 0 6px 20px rgba(255,43,43,0.06); }
+        .logo-pulse:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(255,43,43,0.12); }
+        .btn-red { transition: transform var(--anim-fast) var(--hover-ease), box-shadow var(--anim-fast) var(--hover-ease); }
+        .btn-red:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,43,43,0.12); }
+
+        /* Card hover transitions */
+        .bg-gray-900, .rounded-2xl { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease); }
+        .bg-gray-900:hover, .rounded-2xl:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+        @media (prefers-reduced-motion: reduce) { .reveal.visible, .heading-shimmer, .form-reveal.visible { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; } }
+    </style>
+</head>
+<body>
+    <nav class="fixed w-full z-50 bg-black/95 border-b border-white/5 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="flex items-center space-x-4" aria-label="7's Home">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-10 w-10 rounded-full object-cover logo-pulse reveal" data-delay="30" />
+        </a>
+        <div class="hidden lg:flex space-x-10 font-bold uppercase text-[10px] tracking-[0.25em]"><a href="index.html" class="nav-link hover:text-red-400 transition">Home</a><a href="teams.html" class="nav-link hover:text-red-400 transition">Roster</a><a href="join.html" class="nav-link hover:text-red-400 transition">Join</a><a href="shop.html" class="nav-link hover:text-red-400 transition">Shop</a><a href="about.html" class="nav-link hover:text-red-400 transition">About</a></div>
+        <div class="flex items-center space-x-6"><div class="hidden sm:flex space-x-4 text-gray-400"><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-discord"></i></a><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-instagram"></i></a></div><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="btn-red px-6 py-2 text-[10px] font-black uppercase tracking-widest text-white inline-block">Join 7's</a></div>
+    </nav>
+
+    <main class="pt-28 pb-20">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-gray-900 p-10 rounded-2xl border border-red-600/30 shadow-lg mt-8">
+                <h1 class="font-brand text-5xl font-black italic text-center mb-2 reveal heading-shimmer" data-delay="120">Player Application</h1>
+                <div class="w-24 h-1 bg-red-400 mx-auto mb-6 rounded"></div>
+                <p class="text-gray-400 text-center mb-8 reveal" data-delay="180">Fill out this form to apply for 7's Esports</p>
+
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="space-y-6">
+                    <input type="hidden" name="_subject" value="New 7's Player Application">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Full Name *</label>
+                            <input name="full_name" required type="text" placeholder="Enter your full name" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Email Address *</label>
+                            <input name="email" required type="email" placeholder="your.email@example.com" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Primary Game *</label>
+                            <select name="primary_game" required class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                                <option value="">Select your main game</option>
+                                <option>Valorant</option>
+                                <option>CS:GO</option>
+                                <option>League of Legends</option>
+                                <option>Overwatch</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Current Rank *</label>
+                            <input name="current_rank" type="text" placeholder="E.g., Radiant, Global Elite, Challenger" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-bold text-gray-300 mb-2 block">Gaming Profiles</label>
+                        <input name="profiles" type="text" placeholder="Tracker.gg, OP.GG, Steam, etc. URLs" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-bold text-gray-300 mb-2 block">Tournament Experience</label>
+                        <textarea name="tournament_experience" rows="4" placeholder="List your tournament experience, placements, and achievements" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-bold text-gray-300 mb-2 block">Why do you want to join 7's? *</label>
+                        <textarea name="why_join" rows="4" required placeholder="Tell us why you want to join 7's and what you can bring to the team..." class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Weekly Availability (hours) *</label>
+                            <input name="availability" type="number" min="0" placeholder="e.g., 40" required class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-300 mb-2 block">Preferred Role</label>
+                            <input name="preferred_role" type="text" placeholder="E.g., Entry, Support, Flex" class="w-full bg-black border border-white/10 p-3 rounded text-sm focus:border-red-600 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <input id="agree" name="agree" required type="checkbox" class="mt-1">
+                        <label for="agree" class="text-sm text-gray-300">I agree to the <a href="#" class="text-red-400">terms and conditions</a> and understand this is a competitive application process *</label>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn-red inline-block px-10 py-3 rounded-full font-black uppercase tracking-widest text-sm"><i class="fas fa-paper-plane mr-2"></i> Submit Application</button>
+                    </div>
+                </form>
+            </div>
+                    <div class="mt-6 text-center text-sm text-gray-400">Or join our Discord: <a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="text-red-400"><i class="fab fa-discord" style="margin-right:.45rem"></i>Join 7's</a></div>
+        </div>
+    </main>
+
+        <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+                <div>
+                    <div class="flex items-center space-x-3 mb-8">
+                        <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+                            <span class="font-brand text-2xl font-bold italic">7's</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+                        <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="teams.html" class="hover:text-white">Roster</a></li><li><a href="join.html" class="hover:text-white">Join</a></li></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+                        <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+                            <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+                            <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+                            <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                    <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-cyan-400 font-black">→</button></form>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+            <div class="flex items-center justify-center gap-8 mt-4">
+                <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+                <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 7's Esports</div>
+        </footer>
+
+    <script>
+        // Scroll-reveal: toggles .visible on elements with .reveal and .form-reveal (forms)
+        (function(){
+            // prepare forms
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+            const reveals = document.querySelectorAll('.reveal, .form-reveal');
+            if (!('IntersectionObserver' in window)) {
+                // fallback: reveal all with small stagger
+                reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 80));
+                return;
+            }
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                        setTimeout(() => el.classList.add('visible'), delay);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(el => obs.observe(el));
+        })();
+    </script>
+</body>
+</html>

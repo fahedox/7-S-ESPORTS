@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7's | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { --brand-red: #ff2b2b; --brand-dark: #050505; --brand-gray: #0f0d0d; --anim-fast: 200ms; --anim-mid: 700ms; --anim-slow: 3000ms; --hover-ease: cubic-bezier(.16,.8,.25,1); }
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(ellipse at center, rgba(0,15,30,0.6), var(--brand-dark) 60%); color: #ffffff; overflow-x: hidden; scroll-behavior: smooth; animation: fadeIn var(--anim-slow) ease-in; }
+        .font-brand { font-family: 'Syncopate', sans-serif; }
+        .skew-bg { transform: skewY(-3deg); margin-top: -50px; }
+        .skew-content { transform: skewY(3deg); }
+        .btn-red { background: var(--brand-red); transition: all 0.3s ease; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+        .btn-red:hover { background: #ffffff; color: #000000; transform: scale(1.05); }
+        .logo-glow { filter: drop-shadow(0 0 12px rgba(255, 43, 43, 0.7)); }
+        .nav-link { position: relative; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background-color: var(--brand-red); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        /* --- Animation & Elegant Theme Enhancements (shared) --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .reveal { opacity: 0; transform: translateY(8px) scale(0.995); will-change: transform, opacity; }
+        .reveal.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+        .heading-shimmer { color: transparent; background-image: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,43,43,0.9), rgba(255,255,255,0.9)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; animation: shimmer var(--anim-slow) linear infinite; }
+        .logo-pulse { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease); box-shadow: 0 6px 20px rgba(255,43,43,0.06); }
+        .logo-pulse:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(255,43,43,0.12); }
+        .btn-red { transition: transform var(--anim-fast) var(--hover-ease), box-shadow var(--anim-fast) var(--hover-ease); }
+        .btn-red:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,43,43,0.12); }
+        @media (prefers-reduced-motion: reduce) { .reveal.visible, .heading-shimmer, .form-reveal.visible { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; } }
+
+        /* char / stagger text */
+        .stagger-chars { display: inline-block; }
+        .char { display: inline-block; opacity: 0; transform: translateY(8px) scale(.995); will-change: transform, opacity; }
+        .char.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+
+        /* counter style */
+        .count { font-weight: 900; color: var(--brand-red); display:inline-block; min-width:1ch; transition: color var(--anim-mid) ease; }
+
+        /* Slower block/card transitions and nicer hover interaction */
+        .bg-gray-900, .section-card, .hero-card, .rounded-xl, .player-card-7s { transition: transform var(--anim-mid) var(--hover-ease), box-shadow var(--anim-mid) var(--hover-ease), opacity var(--anim-mid) var(--hover-ease); }
+        .bg-gray-900:hover, .section-card:hover, .hero-card:hover, .rounded-xl:hover, .player-card-7s:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+
+        /* form reveal */
+        .form-reveal { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+        .form-reveal.visible { animation: fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards; }
+
+        /* animated background overlay */
+        .bg-live { background: linear-gradient(90deg, rgba(0,18,28,0.25), rgba(0,44,60,0.12)); background-size:200% 200%; animation: bgShift 14s linear infinite; mix-blend-mode: screen; pointer-events: none; }
+        @keyframes bgShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+        .bg-canvas { opacity: 0.45; }
+        .parallax { will-change: transform; transform: translateZ(0); }
+        @media (prefers-reduced-motion: reduce) { .bg-live{ animation: none !important; } }
+        /* inline logo used within text (home page only) */
+        .inline-logo { height: 1.25em; width: auto; vertical-align: -0.08em; border-radius: 999px; object-fit: cover; margin: 0 0.35rem; }
+        @media (min-width: 768px) { .inline-logo { height: 1.8em; } }
+        /* Footer newsletter input override */
+        footer input[type="email"], footer input { color: #ffffff !important; }
+        footer input::placeholder { color: rgba(255,255,255,0.65) !important; }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 bg-black/95 border-b border-white/5 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="flex items-center space-x-4" aria-label="7's Home">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-10 w-10 rounded-full object-cover logo-pulse reveal" data-delay="30" />
+        </a>
+        <div class="hidden lg:flex space-x-10 font-bold uppercase text-[10px] tracking-[0.25em]">
+            <a href="index.html" class="nav-link hover:text-red-400 transition">Home</a>
+            <a href="teams.html" class="nav-link hover:text-red-400 transition">Roster</a>
+            <a href="join.html" class="nav-link hover:text-red-400 transition">Join</a>
+            <a href="shop.html" class="nav-link hover:text-red-400 transition">Shop</a>
+            <a href="about.html" class="nav-link hover:text-red-400 transition">About</a>
+        </div>
+            <div class="flex items-center space-x-6">
+                <div class="hidden sm:flex space-x-4 text-gray-400">
+                <a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord" class="hover:text-red-400 transition"><i class="fab fa-discord cursor-pointer"></i></a>
+                <a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-red-400 transition"><i class="fab fa-instagram cursor-pointer"></i></a>
+                <a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition" aria-label="X"><i class="fab fa-x cursor-pointer"></i></a>
+            </div>
+            <a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="btn-red px-8 py-2 text-[10px] font-black uppercase tracking-widest text-white inline-block text-center" aria-label="Join 7's Discord"><i class="fab fa-discord" style="margin-right:.6rem"></i>Join 7's</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute right-0 top-0 w-full md:w-2/3 h-full opacity-30 md:opacity-40 parallax" data-parallax="0.14" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80" class="w-full h-full object-cover grayscale">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+        <div class="absolute inset-0 bg-live pointer-events-none" aria-hidden="true"></div>
+        <canvas class="bg-canvas absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <div class="relative z-10 px-8 md:px-20">
+            <h3 class="text-red-400 font-brand text-lg mb-2 tracking-[0.3em]">EST. <span class="count" data-target="2026">0</span></h3>
+            <h1 class="font-brand text-5xl md:text-6xl font-black leading-tight mb-4 italic text-center heading-shimmer">
+                <div class="block">WELCOME TO</div>
+                <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="mx-auto my-4 h-12 md:h-20 w-auto logo-glow logo-pulse reveal" data-delay="80" />
+                <div class="block">ESPORTS</div>
+            </h1>
+            <p class="max-w-xl text-gray-400 text-lg mb-10 font-light leading-relaxed text-center mx-auto">The next generation of competitive gaming. Dominate with the elite.</p>
+            <div class="flex justify-center flex-wrap gap-4">
+                <a href="join.html" class="btn-red px-8 py-3 rounded-full font-black uppercase tracking-widest text-sm inline-flex items-center gap-3"><i class="fas fa-trophy"></i> APPLY NOW</a>
+                <a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-full border border-red-600 text-red-400 font-black uppercase tracking-widest text-sm inline-flex items-center gap-3"><i class="fab fa-discord"></i> JOIN OUR DISCORD</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FEATURE CARDS -->
+    <section class="pt-16 pb-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="font-brand text-3xl font-black mb-2">Explore 7's</h2>
+            <div class="w-24 h-1 bg-red-600 mx-auto mb-6 rounded"></div>
+            <p class="text-gray-400 mb-10">Discover what makes us the next generation of esports</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg text-left">
+                    <div class="text-red-600 text-2xl mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Elite Roster</h3>
+                    <p class="text-gray-400 text-sm mb-4">Meet our professional players dominating competitive gaming scenes worldwide.</p>
+                    <a href="teams.html" class="text-red-400 font-bold">View Team →</a>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg text-left">
+                    <div class="text-red-600 text-2xl mb-4"><i class="fas fa-door-open"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Join Us</h3>
+                    <p class="text-gray-400 text-sm mb-4">Apply to join our competitive teams or academy program. Rise to the challenge.</p>
+                    <a href="join.html" class="text-red-400 font-bold">Apply Now →</a>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg text-left">
+                    <div class="text-red-600 text-2xl mb-4"><i class="fas fa-shopping-cart"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Pro Shop</h3>
+                    <p class="text-gray-400 text-sm mb-4">Official jerseys, gaming gear, and limited edition merchandise. Wear your pride.</p>
+                    <a href="shop.html" class="text-red-400 font-bold">Shop Now →</a>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg text-left">
+                    <div class="text-red-600 text-2xl mb-4"><i class="fas fa-gamepad"></i></div>
+                    <h3 class="font-bold text-xl mb-2">Our Games</h3>
+                    <p class="text-gray-400 text-sm mb-4">Competitive titles we dominate and upcoming tournament schedules.</p>
+                    <a href="teams.html" class="text-red-400 font-bold">View Games →</a>
+                </div>
+                
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg text-left">
+                    <div class="text-red-600 text-2xl mb-4"><i class="fas fa-info-circle"></i></div>
+                    <h3 class="font-bold text-xl mb-2">About Us</h3>
+                    <p class="text-gray-400 text-sm mb-4">Our history, mission, and leadership team. Learn what drives 7's.</p>
+                    <a href="about.html" class="text-red-400 font-bold">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get in Touch Section -->
+        <section class="bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+            <h2 class="text-2xl font-bold mb-4">Get in Touch</h2>
+            <p class="text-gray-400 mb-6">Interested in partnership, sponsorship, or media inquiries? Contact our team.</p>
+            <div class="flex justify-center gap-4">
+                <a href="mailto:fahednemri28@gmail.com" class="btn-red px-6 py-2 rounded-full font-black uppercase tracking-widest text-sm">Email Us</a>
+                <a href="about.html#sponsors" class="px-6 py-2 rounded-full border border-red-600 text-red-400 font-black uppercase tracking-widest text-sm">Sponsorship Deck</a>
+            </div>
+        </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div>
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+                        <span class="font-brand text-2xl font-bold italic">7's</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="teams.html" class="hover:text-white">Roster</a></li><li><a href="join.html" class="hover:text-white">Join</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+                        <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+                        <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+                        <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-white font-black">→</button></form>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+        <div class="flex items-center justify-center gap-8 mt-4">
+            <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+            <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 7's Esports</div>
+    </footer>
+    <script>
+        (function(){
+            // reveals
+            const reveals = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) { reveals.forEach((el,i)=>setTimeout(()=>el.classList.add('visible'), i*80)); }
+            else {
+                const obs = new IntersectionObserver((entries,observer)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ const el=entry.target; const delay=parseInt(el.getAttribute('data-delay')||'0',10); setTimeout(()=>el.classList.add('visible'), delay); observer.unobserve(el); } }); }, { threshold: 0.12 });
+                reveals.forEach(el=>obs.observe(el));
+            }
+
+            // split chars and animate on view
+            function splitChars(el){
+                const text = el.textContent.trim(); el.textContent = '';
+                text.split('').forEach((ch,i)=>{
+                    const span = document.createElement('span'); span.className = 'char'; span.textContent = ch; span.style.transitionDelay = (i*40)+'ms'; el.appendChild(span);
+                });
+            }
+            document.querySelectorAll('.stagger-chars').forEach(el=> splitChars(el));
+            if('IntersectionObserver' in window){
+                const charObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.querySelectorAll('.char').forEach((c,i)=> setTimeout(()=>c.classList.add('visible'), i*35)); o.unobserve(entry.target); } }); }, {threshold: 0.1});
+                document.querySelectorAll('.stagger-chars').forEach(el=> charObs.observe(el));
+            } else { document.querySelectorAll('.stagger-chars .char').forEach((c,i)=> setTimeout(()=>c.classList.add('visible'), i*35)); }
+
+            // counters
+            const counters = document.querySelectorAll('.count');
+            function runCount(el){ if(el.dataset._counted) return; const target = parseInt(el.getAttribute('data-target')||0,10); const duration = 1200; let start = null; const step = (ts)=>{ if(!start) start = ts; const progress = Math.min((ts-start)/duration,1); const value = Math.floor(progress*target); el.textContent = value; if(progress<1) requestAnimationFrame(step); else { el.textContent = target; el.dataset._counted = '1'; } }; requestAnimationFrame(step); }
+            if('IntersectionObserver' in window){ const cObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ runCount(entry.target); o.unobserve(entry.target); } }); }, {threshold:0.2}); counters.forEach(c=> cObs.observe(c)); } else { counters.forEach(c=> runCount(c)); }
+
+            // mark forms for reveal on this page
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+        })();
+        </script>
+
+  <script>
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Smooth anchor scrolling (handles in-page anchors)
+    function easeInOutCubic(t){ return t<0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+    function smoothScrollTo(y, duration=650){ const startY = window.pageYOffset; const diff = y - startY; let start=null; function step(ts){ if(!start) start=ts; const elapsed = ts-start; const p = Math.min(elapsed/duration,1); window.scrollTo(0, Math.round(startY + diff * easeInOutCubic(p))); if(elapsed < duration) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    document.addEventListener('click', (ev)=>{
+      const a = ev.target.closest && ev.target.closest('a'); if(!a) return; const href = a.getAttribute('href'); if(!href) return; if(href.startsWith('#')){ ev.preventDefault(); const id = href.slice(1); const el = document.getElementById(id); if(el){ const offset = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - 80); smoothScrollTo(offset); history.replaceState && history.replaceState(null, '', href); } }
+    });
+
+    // Parallax: translate elements with data-parallax
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    if(parallaxEls.length){
+      let lastY = window.pageYOffset, ticking=false;
+      function update(){ parallaxEls.forEach(el => { const f = parseFloat(el.dataset.parallax)||0.12; const y = Math.round(window.pageYOffset * f); el.style.transform = `translateY(${y}px)`; }); ticking=false; }
+      window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(update); ticking=true; } }, {passive:true}); update();
+    }
+  })();
+  </script>
+</body>
+</html>

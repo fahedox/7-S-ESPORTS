@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7's | Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root { --brand-red: #ff2b2b; --brand-dark: #050505; --brand-gray: #0f0d0d; --anim-fast: 200ms; --anim-mid: 700ms; --anim-slow: 3000ms; --hover-ease: cubic-bezier(.16,.8,.25,1); }
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(ellipse at center, rgba(0,15,30,0.6), var(--brand-dark) 60%); color: #ffffff; animation: fadeIn var(--anim-slow) ease-in; }
+        .font-brand { font-family: 'Syncopate', sans-serif; }
+        .nav-link { position: relative; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0; background-color: var(--brand-red); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        /* --- Animation & Elegant Theme Enhancements (shared) --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .reveal { opacity: 0; transform: translateY(8px) scale(0.995); will-change: transform, opacity; }
+        .reveal.visible { animation: fadeInUp var(--anim-mid) cubic-bezier(.2,.9,.2,1) forwards; }
+        .form-reveal { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+        .form-reveal.visible { animation: fadeInUp calc(var(--anim-mid) + 120ms) cubic-bezier(.2,.9,.2,1) forwards; }
+        .heading-shimmer { color: transparent; background-image: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,43,43,0.9), rgba(255,255,255,0.9)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; animation: shimmer var(--anim-slow) linear infinite; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .logo-pulse { transition: transform 400ms ease, box-shadow 400ms ease; box-shadow: 0 6px 20px rgba(255,43,43,0.06); }
+        .logo-pulse:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(255,43,43,0.12); }
+        .btn-red { transition: transform 200ms ease, box-shadow 200ms ease; }
+        .btn-red:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,43,43,0.12); }
+        /* Add-to-Cart specific styling: make buttons red */
+        .add-cart { background: var(--brand-red); color: #fff; border: 0; }
+        .add-cart:hover { background: #e02222; }
+        @media (prefers-reduced-motion: reduce) { .reveal.visible, .heading-shimmer, .form-reveal.visible { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; } }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        .fade {
+            animation: fadeEffect 1.5s;
+        }
+        @keyframes fadeEffect {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .group:hover .slideshow-container {
+            transform: scale(1.05);
+            transition: transform 0.5s ease;
+        }
+        /* Carousel for collections */
+        .carousel { position: relative; overflow: hidden; }
+        .carousel-track { display: flex; gap: 1rem; padding-bottom: 8px; overflow: visible; scroll-snap-type: none; touch-action: none; }
+        .carousel-card { flex: 0 0 360px; scroll-snap-align: center; border-radius: .5rem; overflow: hidden; background: #0b0f12; box-shadow: 0 8px 30px rgba(0,0,0,0.6); cursor: pointer; }
+        .carousel-card img { width:100%; height:420px; object-fit:cover; display:block; }
+        .carousel-controls { position: absolute; inset: auto 8px auto auto; display:flex; gap:.5rem; top:50%; transform:translateY(-50%); }
+        .carousel-btn { background: rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.04); color:#fff; padding:.5rem; border-radius:6px; }
+        /* Lightbox */
+        .lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.85); display:none; align-items:center; justify-content:center; z-index:2000; }
+        .lightbox img { max-width:95%; max-height:92%; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.8); }
+        .lightbox.show { display:flex; }
+        /* Cart drawer */
+        .cart-drawer { position: fixed; right: -420px; top:0; height:100%; width:420px; background:#0b0f12; box-shadow: -20px 0 60px rgba(0,0,0,0.6); z-index:2200; transition: right 360ms cubic-bezier(.2,.9,.2,1); color:#fff; padding:1.25rem; display:flex; flex-direction:column; }
+        .cart-drawer.open { right: 0; }
+        .cart-drawer h4{ font-weight:800; font-size:1.125rem; margin-bottom:.5rem }
+        .cart-items { flex:1; overflow:auto; display:flex; flex-direction:column; gap:.75rem; margin-top:.5rem; padding-right:.5rem }
+        .cart-item { display:flex; gap:.75rem; align-items:center; background:rgba(255,255,255,0.02); padding:.5rem; border-radius:.5rem }
+        .cart-item img{ width:60px; height:60px; object-fit:cover; border-radius:6px }
+        .cart-item .meta{ flex:1 }
+        .cart-item .meta .title{ font-weight:700 }
+        .qty-controls{ display:flex; align-items:center; gap:.4rem }
+        .qty-controls button{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:#fff; padding:.2rem .5rem; border-radius:6px }
+        .cart-footer{ border-top:1px solid rgba(255,255,255,0.03); padding-top:.75rem; margin-top:.75rem }
+        .cart-total{ display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:1.05rem }
+        .checkout-btn{ width:100%; display:flex; gap:.5rem; margin-top:.6rem }
+        .checkout-btn a{ flex:1; padding:.8rem; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; text-decoration:none }
+        .insta { background: linear-gradient(90deg,#E1306C,#FCAF45); color:#fff }
+        .disc { background: linear-gradient(90deg,#5865F2,#3BA55D); color:#fff }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 bg-black/95 border-b border-white/5 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="flex items-center space-x-4" aria-label="7's Home">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768310544/stmjyzo3muofuzkbkk5q.jpg" alt="7's logo" class="h-10 w-10 rounded-full object-cover logo-pulse reveal" data-delay="30" />
+        </a>
+        <div class="hidden lg:flex space-x-10 font-bold uppercase text-[10px] tracking-[0.25em]"><a href="index.html" class="nav-link hover:text-red-400 transition">Home</a><a href="teams.html" class="nav-link hover:text-red-400 transition">Roster</a><a href="join.html" class="nav-link hover:text-red-400 transition">Join</a><a href="shop.html" class="nav-link hover:text-red-400 transition">Shop</a><a href="about.html" class="nav-link hover:text-red-400 transition">About</a></div>
+        <div class="flex items-center space-x-6"><div class="hidden sm:flex space-x-4 text-gray-400"><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-discord"></i></a><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition"><i class="fab fa-instagram"></i></a></div><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="btn-red px-6 py-2 text-[10px] font-black uppercase tracking-widest text-white inline-block">Join 7's</a></div>
+    </nav>
+
+    <section id="shop" class="pt-28 pb-20 bg-black min-h-screen">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-16"><h2 class="font-brand text-4xl font-black italic">PRO <span class="text-red-400">KIT</span></h2><button class="text-xs font-bold uppercase tracking-[0.2em] border-b border-red-600 pb-1">View Full Shop</button></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="group cursor-pointer">
+                    <div class="bg-brand-gray p-10 mb-4 overflow-hidden relative">
+                        <div class="w-full aspect-square bg-gray-800 flex items-center justify-center font-brand text-2xl text-white/10">
+                            <div class="slideshow-container">
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768321094/jm05drawyl0b528hhgfk.png" alt="Front view of 7's TC05-MVTA Jersey" class="w-full h-full object-cover">
+                                </div>
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768321110/vbqzettour55rr44my9d.png" alt="Back view of 7's TC05-MVTA Jersey" class="w-full h-full object-cover">
+                                </div>
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768321126/bax4ixrfey5tmlbckzdd.png" alt="Side view of 7's TC05-MVTA Jersey" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-red-600 text-[9px] px-2 py-1 font-black italic">NEW</div>
+                    </div>
+                    <div class="font-brand text-sm italic">7's TC05-MVTA: Men's Pro Esports Jersey</div>
+                    <div class="text-red-400 font-bold">$80 TND</div>
+                    <div class="mt-3">
+                        <button class="add-cart btn-red px-6 py-3 rounded-full font-black uppercase tracking-widest" data-title="7's TC05-MVTA" data-price="80" data-img="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768321094/jm05drawyl0b528hhgfk.png">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="bg-brand-gray p-10 mb-4 overflow-hidden relative">
+                        <div class="w-full aspect-square bg-gray-800 flex items-center justify-center font-brand text-2xl text-white/10">
+                            <div class="slideshow-container" data-interval="2200">
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768339792/upsjdqtea2hbyo50jpbm.png" alt="7's Ooredoo Jersey - Front" class="w-full h-full object-cover">
+                                </div>
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768339809/gb54ionetaaebiazgwkw.png" alt="7's Ooredoo Jersey - Back" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-red-600 text-[9px] px-2 py-1 font-black italic">NEW</div>
+                    </div>
+                    <div class="font-brand text-sm italic">7's Ooredoo Jersey — 2026: Men's Pro Esports Jersey</div>
+                    <div class="text-red-400 font-bold">$85 TND</div>
+                    <div class="mt-3">
+                        <button class="add-cart btn-red px-6 py-3 rounded-full font-black uppercase tracking-widest" data-title="7's Ooredoo Jersey 2026" data-price="85" data-img="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768339792/upsjdqtea2hbyo50jpbm.png">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="bg-brand-gray p-10 mb-4 overflow-hidden relative">
+                        <div class="w-full aspect-square bg-gray-800 flex items-center justify-center font-brand text-2xl text-white/10">
+                            <div class="slideshow-container" data-interval="2400">
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341179/nnq9fby50rvgdew46z6x.png" alt="7's Mediterranean Blue Kit - Front" class="w-full h-full object-cover">
+                                </div>
+                                <div class="slide fade">
+                                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341192/xpbvrogq2nlpgqhmovyb.png" alt="7's Mediterranean Blue Kit - Back" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-red-600 text-[9px] px-2 py-1 font-black italic">NEW</div>
+                    </div>
+                    <div class="font-brand text-sm italic">7'S The "Mediterranean Blue" Kit 2026: Men's Pro Esports Jersey</div>
+                    <div class="text-red-400 font-bold">$90 TND</div>
+                    <div class="mt-3">
+                        <button class="add-cart btn-red px-6 py-3 rounded-full font-black uppercase tracking-widest" data-title="7'S Mediterranean Blue Kit 2026" data-price="90" data-img="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341179/nnq9fby50rvgdew46z6x.png">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- New collection: The 7'S Cartage Attack -->
+            <div class="mt-12 hero-card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-2xl">The 7'S Cartage Attack</h3>
+                    <button class="text-xs font-bold uppercase tracking-[0.2em] border-b border-red-600 pb-1">View Collection</button>
+                </div>
+                <p class="text-gray-300 mb-6">New drop — a set of signature designs inspired by coastal tactics and bold Mediterranean tones. Click any image to open the full-size photo.</p>
+                <div class="carousel mt-4">
+                    <div class="carousel-track" id="cartage-track">
+                        <div class="carousel-card" data-src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341553/jmq4mvqwrrykegt6symf.jpg">
+                            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341553/jmq4mvqwrrykegt6symf.jpg" alt="Cartage Attack 1" />
+                        </div>
+                        <div class="carousel-card" data-src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341565/u5crhh9co6axprggvihh.jpg">
+                            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341565/u5crhh9co6axprggvihh.jpg" alt="Cartage Attack 2" />
+                        </div>
+                        <div class="carousel-card" data-src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341575/jqszsrhepg9tyzkxgyfq.jpg">
+                            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341575/jqszsrhepg9tyzkxgyfq.jpg" alt="Cartage Attack 3" />
+                        </div>
+                        <div class="carousel-card" data-src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341584/njdqk3wjjs0jdzjnncwv.jpg">
+                            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341584/njdqk3wjjs0jdzjnncwv.jpg" alt="Cartage Attack 4" />
+                        </div>
+                        <div class="carousel-card" data-src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341595/wpfkhrmwixefvoo9ngoq.jpg">
+                            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768341595/wpfkhrmwixefvoo9ngoq.jpg" alt="Cartage Attack 5" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black pt-20 pb-10 px-8 border-t border-red-600/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div>
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768316950/tbicjix464fhbfmbb32i.png" alt="7's logo" class="h-9 w-9 rounded-full object-cover logo-pulse" />
+                        <span class="font-brand text-2xl font-bold italic">7's</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-loose">The premier destination for elite esports talent. Built for the grind, destined for the podium.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Navigation</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="teams.html" class="hover:text-white">Roster</a></li><li><a href="join.html" class="hover:text-white">Join</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Social</h4>
+                    <ul class="text-gray-500 space-y-3 text-xs uppercase font-bold tracking-widest">
+                        <li><a href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-discord" style="margin-right:.5rem"></i>Discord</a></li>
+                        <li><a href="https://www.instagram.com/7.s_esports/" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-instagram" style="margin-right:.5rem"></i>Instagram</a></li>
+                        <li><a href="https://x.com/7_s_esports" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-x" style="margin-right:.5rem"></i>X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-brand text-xs font-bold mb-6 text-red-400 uppercase">Newsletter</h4>
+                <form action="https://formsubmit.co/fahednemri28@gmail.com" method="POST" class="flex border-b border-white/20 pb-2"><input name="email" type="email" placeholder="YOUR EMAIL" required class="bg-transparent text-xs w-full focus:outline-none text-white placeholder-white"><input type="hidden" name="_subject" value="7's Newsletter Signup"><button type="submit" class="text-cyan-400 font-black">→</button></form>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-white/5 text-center text-sm text-gray-400">Sponsored by</div>
+        <div class="flex items-center justify-center gap-8 mt-4">
+            <a href="https://www.ooredoo.com" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768348373/iwkijkuaikkdf5vlwv24.png" alt="Ooredoo" style="height:28px;" /></a>
+            <a href="https://www.facebook.com/tunisianesf" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1768350756/qf1xzzn5oikeudurexgi.png" alt="TESF" style="height:28px;" /></a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 7's Esports</div>
+    </footer>
+    <!-- Lightbox for full-size photos -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <img id="lightbox-img" src="" alt="full-size" />
+    </div>
+    <!-- Cart drawer -->
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="flex items-center justify-between">
+            <h4>Your Cart</h4>
+            <button id="closeCart" aria-label="Close cart" style="background:transparent;border:0;color:#fff;font-size:18px">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span><span id="cartTotal">0.00 TND</span></div>
+            <div class="checkout-btn">
+                <a id="checkoutInsta" class="insta" href="https://www.instagram.com/ishowfahed/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="margin-right:.6rem"></i>Checkout with Instagram</a>
+                <a id="checkoutDisc" class="disc" href="https://discord.gg/6VH4KPRy3Z" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord" style="margin-right:.6rem"></i>Checkout with Discord</a>
+            </div>
+        </div>
+    </aside>
+    <script>
+        // Scroll-reveal: toggles .visible on elements with .reveal and .form-reveal (forms)
+        (function(){
+            // prepare forms
+            document.querySelectorAll('form').forEach((f,i)=>{ if(!f.classList.contains('form-reveal')){ f.classList.add('form-reveal'); if(!f.hasAttribute('data-delay')) f.setAttribute('data-delay', (200 + i*90).toString()); } });
+            const reveals = document.querySelectorAll('.reveal, .form-reveal');
+            if (!('IntersectionObserver' in window)) {
+                // fallback: reveal all with small stagger
+                reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 80));
+                return;
+            }
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                        setTimeout(() => el.classList.add('visible'), delay);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(el => obs.observe(el));
+        })();
+
+        // Initialize per-container slideshows so each product cycles independently
+        document.querySelectorAll('.slideshow-container').forEach(container => {
+            const slides = Array.from(container.querySelectorAll('.slide'));
+            if (slides.length === 0) return;
+            let idx = 0;
+            slides.forEach(s => s.style.display = 'none');
+            slides[0].style.display = 'block';
+            const interval = parseInt(container.dataset.interval || '2000', 10);
+            setInterval(() => {
+                slides[idx].style.display = 'none';
+                idx = (idx + 1) % slides.length;
+                slides[idx].style.display = 'block';
+            }, interval);
+        });
+
+        // Cartage Attack carousel: continuous smooth auto-scroll + lightbox
+        (function(){
+            const track = document.getElementById('cartage-track');
+            if(!track) return;
+            // duplicate items for seamless loop
+            const children = Array.from(track.children);
+            const originalCount = children.length;
+            children.forEach(node => track.appendChild(node.cloneNode(true)));
+
+            // continuous translateX animation (right -> left) without native scrolling
+            let pxPerSecond = 80; // speed in px/sec (adjustable)
+            let lastTs = null;
+            let translate = 0;
+
+            // compute width of original set (including gaps)
+            function computeFirstHalfWidth(){
+                const originals = Array.from(track.children).slice(0, originalCount);
+                const gap = parseFloat(getComputedStyle(track).gap) || 16;
+                let w = 0;
+                originals.forEach((n,i)=>{ w += n.getBoundingClientRect().width; if(i < originals.length - 1) w += gap; });
+                return w;
+            }
+            let firstHalfWidth = computeFirstHalfWidth();
+            // ensure will-change for performance
+            track.style.willChange = 'transform';
+
+            function step(ts){
+                if(!lastTs) lastTs = ts;
+                const dt = (ts - lastTs) / 1000;
+                lastTs = ts;
+                translate -= pxPerSecond * dt;
+                if(Math.abs(translate) >= firstHalfWidth){ translate += firstHalfWidth; }
+                track.style.transform = `translateX(${translate}px)`;
+                requestAnimationFrame(step);
+            }
+
+            // click to open lightbox
+            track.addEventListener('click', (ev)=>{
+                const card = ev.target.closest('.carousel-card');
+                if(!card) return;
+                const src = card.dataset.src || card.querySelector('img')?.src;
+                if(!src) return;
+                const lb = document.getElementById('lightbox');
+                const lbImg = document.getElementById('lightbox-img');
+                lbImg.src = src; lb.classList.add('show'); lb.setAttribute('aria-hidden','false');
+            });
+
+            // close lightbox
+            const lb = document.getElementById('lightbox');
+            lb && lb.addEventListener('click', ()=>{ lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); document.getElementById('lightbox-img').src = ''; running = true; });
+
+            // recompute sizes on resize
+            window.addEventListener('resize', ()=>{ firstHalfWidth = computeFirstHalfWidth(); });
+            // init position for smooth start
+            requestAnimationFrame(step);
+        })();
+
+        // Simple cart implementation
+        (function(){
+            const CART_KEY = 'site_cart_v1';
+            let cart = [];
+            const drawer = document.getElementById('cartDrawer');
+            const itemsEl = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            const closeBtn = document.getElementById('closeCart');
+
+            function save(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){} }
+            function load(){ try{ cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ cart = []; } }
+
+            function formatTotal(n){ return n.toFixed(2) + ' TND'; }
+
+            function render(){
+                itemsEl.innerHTML = '';
+                let total = 0;
+                cart.forEach((item, idx)=>{
+                    total += item.price * item.qty;
+                    const el = document.createElement('div'); el.className = 'cart-item';
+                    el.innerHTML = `
+                        <img src="${item.img}" alt="${item.title}" />
+                        <div class="meta">
+                          <div class="title">${item.title}</div>
+                          <div class="text-sm text-gray-300">${item.price.toFixed(2)} TND</div>
+                        </div>
+                        <div class="qty-controls">
+                          <button data-idx="${idx}" class="dec">-</button>
+                          <div style="min-width:28px;text-align:center">${item.qty}</div>
+                          <button data-idx="${idx}" class="inc">+</button>
+                          <button data-idx="${idx}" class="rem" style="margin-left:.5rem;background:transparent;border:0;color:#f66">🗑</button>
+                        </div>`;
+                    itemsEl.appendChild(el);
+                });
+                totalEl.textContent = formatTotal(total);
+                save();
+                // attach handlers
+                itemsEl.querySelectorAll('.inc').forEach(b=> b.addEventListener('click', (ev)=>{ const i = +ev.currentTarget.dataset.idx; cart[i].qty++; render(); }));
+                itemsEl.querySelectorAll('.dec').forEach(b=> b.addEventListener('click', (ev)=>{ const i = +ev.currentTarget.dataset.idx; if(cart[i].qty>1) cart[i].qty--; else cart.splice(i,1); render(); }));
+                itemsEl.querySelectorAll('.rem').forEach(b=> b.addEventListener('click', (ev)=>{ const i = +ev.currentTarget.dataset.idx; cart.splice(i,1); render(); }));
+            }
+
+            function openCart(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+            function closeCart(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+
+            closeBtn && closeBtn.addEventListener('click', closeCart);
+
+            function addItem(title, price, img){
+                const existing = cart.find(c=> c.title === title);
+                if(existing) existing.qty++; else cart.push({ title, price: Number(price), img, qty: 1 });
+                render(); openCart();
+            }
+
+            // wire add buttons
+            document.querySelectorAll('.add-cart').forEach(btn=> btn.addEventListener('click', (ev)=>{
+                const b = ev.currentTarget; addItem(b.dataset.title, parseFloat(b.dataset.price||0), b.dataset.img);
+            }));
+
+            // initialize
+            load(); render();
+        })();
+    </script>
+</body>
+</html>
